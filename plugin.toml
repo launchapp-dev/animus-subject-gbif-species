@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-gbif-species"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "GBIF species taxonomy subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-gbif-species"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "gbif.species/list",
+  "gbif.species/get",
+  "gbif.species/schema",
+  "health/check",
+]
+subject_kinds = ["gbif.species"]
+
+[[env]]
+key = "GBIF_QUERY"
+description = "Optional GBIF species search query. Defaults to Panthera leo."
+required = false
+
+[[env]]
+key = "GBIF_API_URL"
+description = "Optional GBIF API base URL. Defaults to https://api.gbif.org/v1."
+required = false
+
+[[env]]
+key = "GBIF_LOCAL_QUERY"
+description = "Optional local text query applied to species after fetch."
+required = false
+
+[[env]]
+key = "GBIF_LIMIT"
+description = "Optional maximum species count from 1 to 100. Defaults to 10."
+required = false
+
+[[env]]
+key = "GBIF_RANK"
+description = "Optional GBIF taxonomic rank filter, such as SPECIES or GENUS."
+required = false
+
+[[env]]
+key = "GBIF_STATUS"
+description = "Optional GBIF taxonomic status filter, such as ACCEPTED or SYNONYM."
+required = false
